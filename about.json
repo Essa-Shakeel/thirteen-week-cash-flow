@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Rolling 13-week table of receipts, payments, net flow and ending cash",
+    "Weekly, every-2-weeks, monthly and one-off items, with day-31 handling for short months",
+    "Flags every week that ends below your minimum cash and names the tightest week",
+    "Line chart of ending cash against the minimum",
+    "Saves your items in your browser and exports the table to CSV"
+  ],
+  "how": "Each item lands in the weeks its schedule hits. Ending cash for a week is `opening cash + receipts - payments`, carried forward week to week. The tightest week is the lowest ending cash. Weeks below the minimum are those where ending cash is under the floor you set.",
+  "topics": ["cash-flow", "forecasting", "small-business"]
+}

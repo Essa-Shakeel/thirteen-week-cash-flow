@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" style="--accent:#0e7490">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13-Week Cash Flow · Free Open-Source Calculator</title>
+<meta name="description" content="The CFO's favourite tool: a rolling 13-week cash forecast that flags your tightest week.">
+<meta property="og:title" content="13-Week Cash Flow">
+<meta property="og:description" content="The CFO's favourite tool: a rolling 13-week cash forecast that flags your tightest week.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/thirteen-week-cash-flow/">
+<meta property="og:image" content="https://essa-shakeel.github.io/thirteen-week-cash-flow/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/thirteen-week-cash-flow/assets/og.png">
+<meta name="theme-color" content="#0e7490">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#71 · Business & Freelance</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/thirteen-week-cash-flow">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>13-Week Cash Flow</h1>
+    <p class="lead">The CFO's favourite tool: a rolling 13-week cash forecast that flags your tightest week.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Starting position</h2>
+      <p class="muted">Week 1 starts on the Monday you enter. Cash is tracked for 13 weeks from there. Your entries are saved in this browser only.</p>
+      <div class="row">
+        <label class="field"><span>Week 1 starts (Monday)</span><input type="date" name="start" value="2026-12-07"></label>
+        <label class="field"><span>Opening cash ($)</span><input type="number" name="opening" value="8240.65" step="any"></label>
+        <label class="field"><span>Minimum cash to hold ($)</span><input type="number" name="minCash" value="12000" min="0" step="any"><small>Weeks ending below this are flagged</small></label>
+      </div>
+    </form>
+    <section class="card">
+      <h2>Receipts and payments</h2>
+      <p class="muted">Weekly and biweekly items are paid in the week shown. Monthly items use the day of the month; a day 31 bill falls on the last day of shorter months. One-off items go in the week number you enter.</p>
+      <div id="items"></div>
+    </section>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of ending cash for each of the 13 weeks against the minimum cash level"></canvas></div>
+      <h3>Week by week</h3>
+      <div id="table"></div>
+      <div class="actions"><button type="button" id="export" class="ghost">Export CSV</button></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Each row in the table is one week. Week 1 starts on the Monday you enter and each week runs seven days. Receipts are the money that comes in that week, payments are the money that goes out, and net is receipts minus payments.</p>
+    <p>Ending cash is <code>opening cash + net of this week + net of the weeks before</code>. Week 1 starts from opening cash. The tightest week is the one with the lowest ending cash, and the earliest one wins a tie.</p>
+    <p>Items repeat on a schedule. Weekly items hit every week. Every-2-weeks items hit the start week and each second week after it. Monthly items hit the week that contains the day you enter, so a day 31 bill falls on the last day of a shorter month. One-off items hit only the week you enter.</p>
+    <p>Limits: the forecast only has the items you list. It does not include bank fees, interest on cash or any credit line you have not entered. Payment dates are not moved for weekends or bank holidays.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/thirteen-week-cash-flow">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "thirteen-week-cash-flow",
+  "version": "1.0.0",
+  "description": "The CFO's favourite tool: a rolling 13-week cash forecast that flags your tightest week.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/thirteen-week-cash-flow/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
